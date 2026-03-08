@@ -78,6 +78,15 @@ Get go-upf and build it.
 # cd go-upf
 # CGO_ENABLED=0 go build -o upf cmd/main.go
 ```
+If necessary, change the following constraints regarding the gtp5g kernel module version and build go-upf.
+
+`go-upf/internal/forwarder/gtp5g.go:`
+```go
+const (
+        expectedMinGtp5gVersion string = "0.9.5"
+        expectedMaxGtp5gVersion string = "0.10.0"
+)
+```
 Now the `upf` binary was built.
 ```
 # ls upf
