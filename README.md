@@ -57,8 +57,8 @@ If you want to uninstall it, do the following:
 ## Install Golang and Setting
 
 ```
-# wget https://go.dev/dl/go1.25.8.linux-amd64.tar.gz
-# tar -C /usr/local -zxvf go1.25.8.linux-amd64.tar.gz
+# wget https://go.dev/dl/go1.26.8.linux-amd64.tar.gz
+# tar -C /usr/local -zxvf go1.26.8.linux-amd64.tar.gz
 # mkdir -p ~/go/{bin,pkg,src}
 # echo 'export GOPATH=$HOME/go' >> ~/.bashrc
 # echo 'export GOROOT=/usr/local/go' >> ~/.bashrc
@@ -83,8 +83,8 @@ If necessary, change the following constraints regarding the gtp5g kernel module
 `go-upf/internal/forwarder/gtp5g.go:`
 ```go
 const (
-        expectedMinGtp5gVersion string = "0.9.5"
-        expectedMaxGtp5gVersion string = "0.10.0"
+        expectedMinGtp5gVersion string = "0.9.3"
+        expectedMaxGtp5gVersion string = "0.10.3"
 )
 ```
 Now the `upf` binary was built.
