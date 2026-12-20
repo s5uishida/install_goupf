@@ -22,6 +22,7 @@ The specification of the VM that have been confirmed to work is as follows.
 - [Install Golang and Setting](#install_golang)
 - [Clone go-upf and build](#build)
 - [Get configuration file](#get_config)
+- [Enable IPv4/IPv6 Forwarding](#enable_ip_forwarding)
 - [Run go-upf](#run)
 - [Changelog (summary)](#changelog)
 
@@ -102,6 +103,22 @@ upf
 # wget https://raw.githubusercontent.com/free5gc/free5gc/main/config/upfcfg.yaml
 ```
 
+<a id="enable_ip_forwarding"></a>
+
+### Enable IPv4/IPv6 Forwarding
+
+Create `99-open5gs.conf` file in `/etc/sysctl.d` directory as follows.
+```
+# cat << 'EOF' > /etc/sysctl.d/99-open5gs.conf
+net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding=1
+EOF
+```
+Next, apply the changes.
+```
+# sysctl -p /etc/sysctl.d/99-open5gs.conf
+```
+
 <a id="run"></a>
 
 ## Run go-upf
@@ -116,4 +133,5 @@ Edit `upfcfg.yaml` and run go-upf. Don't forget to configure the network setting
 
 ## Changelog (summary)
 
+- [2026.12.20] Added IPv4/IPv6 forwarding configuration for Ubuntu 26.04.
 - [2025.01.18] Initial release.
