@@ -5,7 +5,7 @@ Although [free5GC site](https://free5gc.org/guide/3-install-free5gc/) also has i
 The specification of the VM that have been confirmed to work is as follows.
 | OS | CPU (Min) | Mem (Min) | HDD (Min) |
 | --- | --- | --- | --- |
-| Ubuntu 24.04 | 1 | 1GB | 10GB |
+| Ubuntu 26.04 | 1 | 1GB | 10GB |
 
 ---
 
@@ -57,8 +57,8 @@ If you want to uninstall it, do the following:
 ## Install Golang and Setting
 
 ```
-# wget https://go.dev/dl/go1.26.9.linux-amd64.tar.gz
-# tar -C /usr/local -zxvf go1.26.9.linux-amd64.tar.gz
+# wget https://go.dev/dl/go1.26.12.linux-amd64.tar.gz
+# tar -C /usr/local -zxvf go1.26.12.linux-amd64.tar.gz
 # mkdir -p ~/go/{bin,pkg,src}
 # echo 'export GOPATH=$HOME/go' >> ~/.bashrc
 # echo 'export GOROOT=/usr/local/go' >> ~/.bashrc
