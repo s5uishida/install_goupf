@@ -21,8 +21,8 @@ The specification of the VM that have been confirmed to work is as follows.
 - [Build 5G GTP-U kernel module (gtp5g) and install](#build_gtp5g)
 - [Install Golang and Setting](#install_golang)
 - [Clone go-upf and build](#build)
-- [Get configuration file](#get_config)
 - [Enable IPv4/IPv6 Forwarding](#enable_ip_forwarding)
+- [Get configuration file](#get_config)
 - [Run go-upf](#run)
 - [Changelog (summary)](#changelog)
 
@@ -94,18 +94,9 @@ Now the `upf` binary was built.
 upf
 ```
 
-<a id="get_config"></a>
-
-## Get configuration file
-
-```
-# cd go-upf
-# wget https://raw.githubusercontent.com/free5gc/free5gc/main/config/upfcfg.yaml
-```
-
 <a id="enable_ip_forwarding"></a>
 
-### Enable IPv4/IPv6 Forwarding
+## Enable IPv4/IPv6 Forwarding
 
 Create `99-open5gs.conf` file in `/etc/sysctl.d` directory as follows.
 ```
@@ -117,6 +108,15 @@ EOF
 Next, apply the changes.
 ```
 # sysctl -p /etc/sysctl.d/99-open5gs.conf
+```
+
+<a id="get_config"></a>
+
+## Get configuration file
+
+```
+# cd go-upf
+# wget https://raw.githubusercontent.com/free5gc/free5gc/main/config/upfcfg.yaml
 ```
 
 <a id="run"></a>
