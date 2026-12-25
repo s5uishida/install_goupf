@@ -98,16 +98,16 @@ upf
 
 ## Enable IPv4/IPv6 Forwarding
 
-Create `99-free5gc.conf` file in `/etc/sysctl.d` directory as follows.
+Create `99-ip-forward.conf` file in `/etc/sysctl.d` directory as follows.
 ```
-# cat << 'EOF' > /etc/sysctl.d/99-free5gc.conf
+# cat << 'EOF' > /etc/sysctl.d/99-ip-forward.conf
 net.ipv4.ip_forward=1
 net.ipv6.conf.all.forwarding=1
 EOF
 ```
 Next, apply the changes.
 ```
-# sysctl -p /etc/sysctl.d/99-free5gc.conf
+# sysctl -p /etc/sysctl.d/99-ip-forward.conf
 ```
 
 <a id="get_config"></a>
